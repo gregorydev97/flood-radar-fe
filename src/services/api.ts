@@ -1,3 +1,5 @@
+import { getAccessToken } from "../storage/token-storage";
+
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 if (!API_URL) {
@@ -20,6 +22,13 @@ type LoginResponse = {
   };
 };
 
+type MeResponse = {
+  sub: string;
+  email: string;
+  iat?: number;
+  exp?: number;
+};
+
 export async function login(loginData: LoginRequest): Promise<LoginResponse> {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: 'POST',
@@ -34,6 +43,29 @@ export async function login(loginData: LoginRequest): Promise<LoginResponse> {
   }
 
   const data = (await response.json()) as LoginResponse;
+
+  return data;
+}
+
+export async function getMe(): Promise<MeResponse> {
+  const accessToken = await getAccessToken();
+
+  if (!accessToken) {
+    throw new Error('No hay token guardado');
+  }
+
+  const response = await fetch(`${API_URL}/auth/me`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('No se pudo obtener el usuario autenticado');
+  }
+
+  const data = (await response.json()) as MeResponse;
 
   return data;
 }

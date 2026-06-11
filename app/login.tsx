@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { login } from '../src/services/api';
+import { getMe, login } from '../src/services/api';
 import { saveAccessToken } from '../src/storage/token-storage';
 
 export default function LoginScreen() {
@@ -31,6 +31,8 @@ export default function LoginScreen() {
       });
 
       await saveAccessToken(loginResponse.accessToken);
+
+      const authenticatedUser = await getMe();
 
       setSuccessMessage(`Bienvenido, ${loginResponse.user.name}`);
     } catch (error) {
