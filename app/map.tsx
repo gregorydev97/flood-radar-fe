@@ -1,5 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import FloodMap from '../components/map/FloodMap';
 
 export default function MapScreen() {
   return (
@@ -10,19 +17,17 @@ export default function MapScreen() {
         </Text>
 
         <Text style={styles.subtitle}>
-          Reportes de inundaciones
+          Consulta reportes de inundaciones cerca de ti
         </Text>
       </View>
 
       <View style={styles.mapContainer}>
-        <Text style={styles.mapPlaceholder}>
-          Aquí irá el mapa
-        </Text>
+        <FloodMap />
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.guestText}>
-          Continuando como invitado
+        <Text style={styles.footerText}>
+          Mueve el mapa para explorar otras zonas
         </Text>
       </View>
     </SafeAreaView>
@@ -36,7 +41,9 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 14,
   },
 
   title: {
@@ -46,32 +53,28 @@ const styles = StyleSheet.create({
   },
 
   subtitle: {
-    fontSize: 14,
-    color: '#64748B',
     marginTop: 4,
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#64748B',
   },
 
   mapContainer: {
     flex: 1,
-    marginHorizontal: 20,
-    borderRadius: 16,
+    marginHorizontal: 16,
+    borderRadius: 18,
+    overflow: 'hidden',
     backgroundColor: '#E2E8F0',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  mapPlaceholder: {
-    fontSize: 16,
-    color: '#475569',
   },
 
   footer: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
   },
 
-  guestText: {
-    textAlign: 'center',
+  footerText: {
+    fontSize: 13,
     color: '#64748B',
-    fontSize: 14,
+    textAlign: 'center',
   },
 });
