@@ -1,8 +1,8 @@
 import { Platform, StyleSheet } from 'react-native';
 
 import MapView, {
-    PROVIDER_GOOGLE,
-    type Region,
+  PROVIDER_GOOGLE,
+  type Region,
 } from 'react-native-maps';
 
 const INITIAL_REGION: Region = {
@@ -23,7 +23,7 @@ export default function FloodMap() {
           : undefined
       }
       mapType="standard"
-      showsCompass={true}
+      showsCompass
       toolbarEnabled={false}
     />
   );
